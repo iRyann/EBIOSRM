@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx vite build
+      - name: Vérifie que dist/risk-studio.html est à jour
+        run: git diff --exit-code -- dist/risk-studio.html || (echo "Exécuter npm run build et committer dist/risk-studio.html" && exit 1)
+      - name: Parcours de bout en bout
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          npm run test:e2e
