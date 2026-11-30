@@ -66,7 +66,7 @@ npm install
 ```
 
 ```bash
-npm run dev        # serveur de développement
+npm run dev        # serveur de développement (ouvre /app.html)
 ```
 
 ```bash
