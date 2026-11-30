@@ -1,5 +1,7 @@
 # EBIOS RM Graph : évaluation de l'existant et feuille de route
 
+> **Suite donnée** : plutôt que de corriger l'outil existant (lot L0), le choix a été de repartir sur une base propre. Risk Studio (voir le [README](../README.md) et [ARCHITECTURE.md](ARCHITECTURE.md)) couvre les lots L1, L2, L3 et l'essentiel de L4, avec une architecture multi-méthodes. L'outil d'origine est conservé dans `legacy/`.
+
 > **Périmètre** : `ebios-rm-graph.html` (fichier unique d'environ 7 700 lignes, dérivé de seb1k/EBIOS-RM-Graph).
 > **Référentiel** : *EBIOS Risk Manager, Le Guide*, ANSSI, **version 1.5, septembre 2024** (ANSSI-PA-048, collection « Gestion des risques cyber », diffusion de janvier 2025). Les numéros de page « p. N » renvoient à ce document.
 > **Cible** : outil **autonome, hors ligne, mono-fichier, utilisable dans tout navigateur récent**, couvrant toute la méthode jusqu'au rapport final.
