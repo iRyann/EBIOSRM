@@ -27,7 +27,7 @@ function renameOutput(): Plugin {
     apply: 'build',
     enforce: 'post',
     generateBundle(_, bundle) {
-      const html = bundle['index.html'];
+      const html = bundle['app.html'];
       if (html) {
         html.fileName = 'risk-studio.html';
       }
@@ -50,8 +50,11 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
   },
+  base: './',
+  server: { open: '/app.html' },
   build: {
     target: 'es2020',
+    rollupOptions: { input: 'app.html' },
     outDir: 'dist',
     emptyOutDir: true,
   },
