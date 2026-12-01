@@ -1,5 +1,6 @@
 import { registerMethod } from '../core/registry';
 import { ebiosRm } from './ebios-rm';
+import { oberisk } from './oberisk';
 
 /**
  * Point d'enregistrement des méthodes. Pour ajouter une méthode, créer un
@@ -7,4 +8,5 @@ import { ebiosRm } from './ebios-rm';
  */
 export function registerMethods(): void {
   registerMethod(ebiosRm);
+  registerMethod(oberisk);
 }

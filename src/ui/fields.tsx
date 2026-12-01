@@ -195,3 +195,22 @@ export function Badge(props: { children: ComponentChildren; color?: string; titl
     </span>
   );
 }
+
+/** Curseur 0-100 (position relative sur un axe), avec libellés d'extrémités. */
+export function Slider(props: { value: number; onChange: (v: number) => void; min?: number; max?: number; step?: number; left?: string; right?: string; label?: string }) {
+  return (
+    <div class="slider">
+      {props.left && <span class="muted small">{props.left}</span>}
+      <input
+        type="range"
+        min={props.min ?? 0}
+        max={props.max ?? 100}
+        step={props.step ?? 1}
+        value={props.value}
+        aria-label={props.label}
+        onInput={(e) => props.onChange(Number((e.currentTarget as HTMLInputElement).value))}
+      />
+      {props.right && <span class="muted small">{props.right}</span>}
+    </div>
+  );
+}

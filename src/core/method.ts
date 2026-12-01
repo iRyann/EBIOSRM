@@ -109,6 +109,8 @@ export interface MethodPlugin<D = unknown> {
   csvTables?: (study: Study<D>) => CsvTable[];
   /** Libellé lisible d'une entité, pour les commentaires et la navigation. */
   describeTarget?: (data: D, targetId: string) => { label: string; stepId: string } | null;
+  /** Masque les noms des présents dans l'annexe des séances du rapport (ex. Obérisk, par défaut). */
+  hideAttendeesInReport?: (study: Study<D>) => boolean;
   /** Pages de paramétrage propres à la méthode (ex. échelles de cotation). */
   settings?: { id: string; title: string; View: ComponentType<StepViewProps<D>> }[];
   /** Étude d'exemple pour l'apprentissage. */

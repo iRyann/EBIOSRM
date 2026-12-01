@@ -32,7 +32,7 @@ assert(true, 'accueil affiché en file://');
 await shot('01-accueil');
 
 // Étude d'exemple
-await page.getByRole('button', { name: /étude d’exemple/ }).click();
+await page.getByRole('button', { name: /étude d’exemple EBIOS RM/ }).click();
 await page.getByRole('heading', { name: 'Tableau de bord' }).waitFor();
 assert(true, 'étude d’exemple chargée');
 await shot('02-tableau-de-bord');

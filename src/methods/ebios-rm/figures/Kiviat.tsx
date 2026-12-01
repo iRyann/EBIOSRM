@@ -1,5 +1,5 @@
 import type { Framework } from '../schema';
-import { Empty } from './svg';
+import { Empty } from '../../../figures/svg';
 
 const STATUS_COVERAGE: Record<Framework['status'], number | null> = {
   unknown: null,

@@ -2,7 +2,12 @@
 
 Outil d'analyse de risque **autonome** : un seul fichier HTML qui s'ouvre dans n'importe quel navigateur récent, sans installation, sans serveur et **sans aucune connexion réseau**. Les données restent sur le poste.
 
-Première méthode prise en charge : **EBIOS Risk Manager**, selon le guide ANSSI **version 1.5 (septembre 2024, ANSSI-PA-048)**. L'architecture accueille d'autres méthodes sous forme de modules (voir [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
+Méthodes prises en charge :
+
+- **EBIOS Risk Manager**, selon le guide ANSSI **version 1.5 (septembre 2024, ANSSI-PA-048)** ;
+- **Obérisk** (v8, Thales / Club EBIOS) : approche agile et graphique d'EBIOS RM, menée en séances courtes autour d'affiches de notes adhésives (voir [ci-dessous](#obérisk)).
+
+L'architecture accueille d'autres méthodes sous forme de modules (voir [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
 
 ![Tableau de bord](docs/img/tableau-de-bord.png)
 
@@ -13,7 +18,7 @@ Première méthode prise en charge : **EBIOS Risk Manager**, selon le guide ANSS
 
 L'étude est enregistrée automatiquement dans le stockage du navigateur. Pour la conserver, la transmettre ou l'archiver, utiliser **💾 Exporter** (fichier `.json`). Le stockage du navigateur peut être effacé (nettoyage, navigation privée) : exportez régulièrement.
 
-Pour découvrir l'outil, chargez **l'étude d'exemple** depuis l'accueil. Elle reprend le cas fil rouge du guide ANSSI (société de biotechnologie fabriquant des vaccins).
+Pour découvrir l'outil, chargez une **étude d'exemple** depuis l'accueil. Les exemples EBIOS RM et Obérisk portent sur le même cas fil rouge du guide ANSSI (société de biotechnologie fabriquant des vaccins), ce qui permet de comparer les deux approches.
 
 ## Fonctionnalités
 
@@ -52,6 +57,39 @@ Pour découvrir l'outil, chargez **l'étude d'exemple** depuis l'accueil. Elle r
 - Annuler / rétablir (Ctrl+Z / Ctrl+Y).
 
 **Rapport final** : agrège toute l'analyse (synthèse pour la décision avec cartographies initiale et résiduelle, cadre, échelles, ateliers 1 à 5, traçabilité, séances, points ouverts). Il s'imprime en PDF depuis le navigateur ou se télécharge en HTML autonome.
+
+## Obérisk
+
+La méthode se choisit à la création de l'étude. Le module Obérisk reproduit la démarche des affiches. Les notes reprennent le code couleur de la méthode et se déplacent à la souris sur leurs axes ; un formulaire synchronisé accompagne chaque affiche.
+
+- **Atelier 1** :
+  - objectifs, missions et itérations ;
+  - valeurs métier placées sur l'axe des besoins de sécurité (C, I, D, P) ;
+  - événements redoutés générés automatiquement, un par besoin ;
+  - impacts placés sur l'axe de sévérité ;
+  - biens supports sur le schéma d'architecture importé, avec les éléments « bien support ou partie prenante ? » en attente de décision ;
+  - socle de sécurité en grille de conformité, et vue par bien support.
+- **Atelier 2** :
+  - sources de risque externes, internes, accidentelles ou exclues, placées selon leur vraisemblance de passage à l'acte ;
+  - couples SR/OV retenus, reportés ou exclus, identifiés R1, R2… ;
+  - catalogues de sources de risque (dont un extrait du catalogue ministériel 2023) et d'objectifs visés (dont ceux propres à l'IA).
+- **Atelier 3** :
+  - cartographie de l'écosystème en losange (exposition × fiabilité cyber), une par état ou mode du système, avec les zones de danger calculées et des flèches vers la position visée ;
+  - chemins d'attaque R1a, R1b… ;
+  - **hypothèses** sur l'écosystème, de V1 à V4 ;
+  - socle de sécurité de l'écosystème.
+- **Atelier 4** : kill chain à 4 phases (ANSSI) ou 5 phases. Pour chaque phase : acteurs de la menace, mesures en place, actions élémentaires, mesures proposées, et vraisemblance cumulée de gauche à droite.
+- **Atelier 5** :
+  - registre des risques initiaux, dont la vraisemblance combine la source de risque, les hypothèses et le scénario opérationnel ;
+  - cartographies initiale (avec pistes de traitement) et résiduelle ;
+  - traitement en quatre colonnes, conformes à l'ISO 27005, avec reprise des mesures proposées aux ateliers 3 et 4 ;
+  - registre des risques résiduels (RRx) ;
+  - synthèse par atelier.
+- **Rapport** : périmètre du document, méthodologie, toutes les affiches, registres et synthèse. Comme le recommande Obérisk, les noms des participants sont masqués par défaut.
+
+![Obérisk — scénario opérationnel](docs/img/oberisk-kill-chain.png)
+
+Obérisk est une création de Thales, diffusée par le Club EBIOS sous licence CC BY-NC-SA. Ce module en transpose la démarche sans reprendre le modèle PowerPoint ni les textes du guide (voir [src/methods/oberisk/NOTICE.md](src/methods/oberisk/NOTICE.md)).
 
 ## Sécurité et confidentialité
 

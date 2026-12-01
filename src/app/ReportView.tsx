@@ -135,7 +135,7 @@ export function ReportView({ study, method }: { study: Study; method: MethodPlug
                 <h4>
                   {se.date} — {wsLabel(se.workshopId)}
                 </h4>
-                <p class="small">Présents : {se.attendeeIds.map(participantName).filter(Boolean).join(', ') || '—'}</p>
+                {!method.hideAttendeesInReport?.(study) && <p class="small">Présents : {se.attendeeIds.map(participantName).filter(Boolean).join(', ') || '—'}</p>}
                 {se.agenda && <p class="pre">Ordre du jour : {se.agenda}</p>}
                 {se.decisions && <p class="pre">Décisions : {se.decisions}</p>}
                 {se.openPoints && <p class="pre">Points ouverts : {se.openPoints}</p>}

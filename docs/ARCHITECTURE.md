@@ -23,8 +23,10 @@ src/
     download.ts            téléchargements locaux, CSV
   ui/                      composants réutilisables (champs, listes, commentaires, figures)
   app/                     coque : accueil, navigation, tableau de bord, séances, rapport
+  figures/                 figures communes (matrice des risques, notes adhésives, glisser-déposer)
   methods/
     index.ts               enregistrement des méthodes
+    oberisk/               module Obérisk (schema, calc, normalize, rules, boards/, views/, report, example)
     ebios-rm/
       schema.ts            modèle de données (Zod → types TypeScript)
       defaults.ts          échelles du guide v1.5
@@ -65,10 +67,12 @@ Une méthode est un objet `MethodPlugin<D>` (voir `src/core/method.ts`), où `D`
 
 Les composants et figures génériques (matrice gravité × vraisemblance, cartographie radiale, graphe en colonnes) sont réutilisables d'une méthode à l'autre.
 
-### Pistes pour les méthodes envisagées
+### Méthodes disponibles et envisagées
 
-- **FEROS** (fiche d'expression rationnelle des objectifs de sécurité) : un module dont les phases suivent la structure de la fiche (contexte, besoins de sécurité, menaces, objectifs de sécurité). Il réutiliserait participants, commentaires, séances et rapport.
-- **Oberisk** et toute autre méthode : même démarche, à préciser à partir de leur référentiel.
+- **EBIOS RM** (`methods/ebios-rm`) : saisie par formulaires et cotations, conforme au guide ANSSI v1.5.
+- **Obérisk** (`methods/oberisk`) : modèle de données propre, fondé sur des positions relatives sur des axes (0-100, ramenées à G1-G4 / V1-V4), des hypothèses sur l'écosystème et une vraisemblance par phase de kill chain. Les affiches (`boards/`) sont des SVG interactifs. Les notes se déplacent par glisser-déposer (`figures/drag.ts`), et un déplacement compte pour une seule étape d'annulation, grâce au regroupement de l'historique par clé. Le module réutilise la matrice des risques partagée (`figures/RiskMatrix.tsx`) et les notes adhésives (`figures/sticky.tsx`).
+- **FEROS** (fiche d'expression rationnelle des objectifs de sécurité) : un module dont les phases suivent la structure de la fiche (contexte, besoins de sécurité, menaces, objectifs de sécurité).
+- **Passerelle Obérisk → EBIOS RM** : Obérisk est très proche d'EBIOS RM. Une conversion d'étude permettrait de passer d'une première itération agile à un suivi détaillé.
 - **Réutilisation entre méthodes** : si plusieurs méthodes doivent partager le périmètre (valeurs métier, biens supports) ou le plan de traitement, ces éléments pourront être remontés dans le noyau sous forme de référentiels communs. On pourra aussi ajouter une fonction de conversion d'une étude vers une autre méthode. Le format de fichier le permet sans rupture (nouvelle `formatVersion` avec migration).
 
 ## Évolutions envisagées

@@ -1,6 +1,6 @@
 import type { OperationalScenario, Scales } from '../schema';
 import type { LikelihoodResult } from '../calc';
-import { ArrowDefs, Empty, MultilineText, wrap } from './svg';
+import { ArrowDefs, Empty, MultilineText, wrap } from '../../../figures/svg';
 
 export const LIKELIHOOD_COLORS = ['#cfd5e1', '#f9f1c7', '#f3dd7a', '#e6b93c', '#c98a12'];
 
