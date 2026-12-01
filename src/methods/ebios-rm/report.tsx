@@ -1,6 +1,6 @@
 import type { ReportContext, ReportSection } from '../../core/method';
 import { Kiviat } from './figures/Kiviat';
-import { RiskMatrix } from './figures/RiskMatrix';
+import { RiskMatrix } from '../../figures/RiskMatrix';
 import { StrategicGraph } from './figures/StrategicGraph';
 import { AttackGraph } from './figures/AttackGraph';
 import {

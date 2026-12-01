@@ -1,5 +1,5 @@
 import type { EbiosData, StrategicScenario } from '../schema';
-import { ArrowDefs, Empty, MultilineText, wrap } from './svg';
+import { ArrowDefs, Empty, MultilineText, wrap } from '../../../figures/svg';
 
 /**
  * Schéma d'un scénario stratégique (p. 50-51) : la source de risque à

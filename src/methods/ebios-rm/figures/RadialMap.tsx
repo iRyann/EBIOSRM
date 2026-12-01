@@ -1,4 +1,4 @@
-import { wrap } from './svg';
+import { wrap } from '../../../figures/svg';
 
 export interface RadialPoint {
   id: string;

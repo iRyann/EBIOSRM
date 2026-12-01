@@ -4,7 +4,7 @@ import { EntityList, move, removeById } from '../../../ui/EntityList';
 import { Figure } from '../../../ui/Figure';
 import { Field, LevelPicker, MultiPick, NumberInput, Select, TextArea, TextInput } from '../../../ui/fields';
 import { fearedEventCoverage, riskLabel, riskRows, type RiskRow } from '../calc';
-import { RiskMatrix, type MatrixItem } from '../figures/RiskMatrix';
+import { RiskMatrix, type MatrixItem } from '../../../figures/RiskMatrix';
 import { MEASURE_CATEGORY, MEASURE_ORIGIN, MEASURE_STATUS, RISK_COLORS, TREATMENT } from '../labels';
 import type { EbiosData, Measure, RiskLevel } from '../schema';
 import { bvName, gravityColor, levelLabel, levels, patchById, srovLabel } from './common';

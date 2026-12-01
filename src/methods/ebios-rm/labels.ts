@@ -1,4 +1,4 @@
-import type { ImpactCategory, Measure, RiskLevel, SecurityCriterion } from './schema';
+import type { ImpactCategory, Measure, SecurityCriterion } from './schema';
 
 export const CRITERIA: Record<SecurityCriterion, string> = {
   D: 'Disponibilité',
@@ -74,11 +74,7 @@ export const TREATMENT = {
   share: 'Transférer / partager',
 } as const;
 
-export const RISK_COLORS: Record<RiskLevel, string> = {
-  low: '#9fd8a4',
-  medium: '#ffd27a',
-  high: '#f08a8a',
-};
+export { RISK_COLORS } from '../../figures/RiskMatrix';
 
 export const RACI_LABEL = {
   R: 'Réalisateur',
